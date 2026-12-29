@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Darkroom portfolio template. Copyright (c) 2026 Daniel Obeng, danielobeng.dev. MIT licence. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Change these four lines. Search engines and shared links read them, and they can't read content.js. -->
+<title>Nell Ashby, photographer</title>
+<meta name="description" content="Nell Ashby photographs wild places and the animals that live near them.">
+<meta property="og:title" content="Nell Ashby, photographer">
+<meta property="og:description" content="Wild places and the animals that live near them.">
+
+<!-- For a picture on shared links, put your site's full address here and remove the arrows around the line. -->
+<!-- <meta property="og:image" content="https://yoursite.com/images/preview.jpg"> -->
+
+<meta name="theme-color" content="#160403">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="room" aria-hidden="true"></canvas>
+<header id="top"><button id="home"></button><button id="lamp" aria-pressed="false">Turn on the light</button><button id="menu-button" aria-haspopup="true" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<div id="menu" hidden></div>
+<section id="hello"><h1></h1><p id="intro"></p><button id="start" class="button main"></button><p id="hint"></p></section>
+<nav id="groups" aria-label="Groups of photos"></nav>
+<p id="tag" aria-hidden="true"></p>
+<aside id="card" hidden><div id="words"></div><div id="moves"><button id="back" aria-label="Previous photo"></button><span id="count"></span><button id="next" aria-label="Next photo"></button><button id="full" class="button">Full size</button><button id="line" class="button">Back to the line</button></div></aside>
+<main id="page" hidden></main>
+<dialog id="about"><button class="shut" aria-label="Close"></button><div></div></dialog>
+<dialog id="big"><button class="shut" aria-label="Close"></button><img alt=""><p></p></dialog>
+<p id="says" class="unseen" role="status"></p>
+<noscript><p class="help">This portfolio needs JavaScript. Turn it on in your browser's settings, then reload the page.</p></noscript>
+
+<script src="content.js"></script>
+<script src="lib/three.js"></script>
+<script src="tray.js"></script>
+<script src="room.js"></script>
+<script src="darkroom.js"></script>
+</body>
+</html>
