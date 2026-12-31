@@ -42,6 +42,13 @@
   }
 
   // ---- Wheel, keys and light ---------------------------------------------------------------------------
+  /* On a phone, a swipe goes on or back: sideways, or up and down, starting anywhere, however short. taken() says when a swipe on the picture already means something else */
+  function swipes(move, taken = () => false) {
+    let s = null; const scrolls = b => { for (; b && b !== document.body; b = b.parentElement) if (b.scrollHeight > b.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(b).overflowY)) return true; return false; };
+    addEventListener('touchstart', e => { const t = e.touches[0]; s = e.touches.length > 1 || root.classList.contains('plain') || document.querySelector('dialog[open]') || e.target.closest('input, textarea, select, #top, #menu') ? null : { x: t.clientX, y: t.clientY, t: e.timeStamp, picture: e.target.matches('canvas'), long: scrolls(e.target) }; }, { passive: true }); addEventListener('touchcancel', () => { s = null; });
+    addEventListener('touchend', e => { const h = s; s = null; if (!h) return; const x = e.changedTouches[0].clientX - h.x, y = e.changedTouches[0].clientY - h.y, side = Math.abs(x) > Math.abs(y), far = side ? x : y; if (Math.abs(far) < 32 || (!side && h.long) || (h.picture && taken({ side, quick: e.timeStamp - h.t < 320 }))) return; move(-Math.sign(far)); });
+  }
+  swipes(turn, w => view === 'line' ? w.side : view === 'name' ? w.side || !w.quick : !room.ready);   // rubbing the paper and pulling the line come first
   let rest = 0; addEventListener('wheel', e => { if (plain || e.ctrlKey || document.querySelector('dialog[open]') || e.target.closest('#menu')) return; const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX, t = performance.now(); if (view === 'line') { if (t > rest) room.move(d * .0062 * (e.deltaMode ? 30 : 1)); } else if (Math.abs(d) > 18 && t > rest) { rest = t + 900; turn(Math.sign(d)); } }, { passive: true });
   addEventListener('keydown', e => { if (plain || document.querySelector('dialog[open]') || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') turn(1); else if (e.key === 'ArrowLeft') turn(-1); else if (e.key === 'Escape') { if (!$('menu').hidden) { menu(false); $('menu-button').focus(); } else if (view === 'print') $('line').click(); else if (view === 'line') go(''); } });
   $('lamp').onclick = () => { lit = !lit; root.classList.toggle('lit', lit); $('lamp').textContent = lit ? 'Turn off the light' : 'Turn on the light'; $('lamp').setAttribute('aria-pressed', lit); room?.light(lit); };

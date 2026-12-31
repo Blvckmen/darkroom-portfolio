@@ -94,7 +94,7 @@ window.makeRoom = ({ canvas, me, name, still, onPick, onOver, onMove, onDevelope
     aim(e); if (e.pointerType === 'mouse') { nod.tx = mouse.x; nod.ty = mouse.y; }
     if (mode !== 'line') { stroke(e, last); last = [e.clientX, e.clientY]; return; }
     if (!hold.on) { if (e.pointerType === 'mouse') { const o = under(); if (o !== over) { over = o; onOver?.(o); } canvas.style.cursor = over >= 0 ? 'pointer' : 'grab'; } return; }
-    if (!hold.moved && Math.abs(e.clientX - hold.x) < 7) return; hold.moved = true; canvas.style.cursor = 'grabbing'; const per = 2 * Math.tan(cam.fov * Math.PI / 360) * (cam.eye.z - LINE.z) / h, d = (e.clientX - hold.lx) * per, dt = Math.max(1, e.timeStamp - hold.t); hold.v = hold.v * .6 + d / dt * 400; hold.lx = e.clientX; hold.t = e.timeStamp; want = clamp(want - d); along += (want - along) * .6; if (still()) { along = want; settle(); }
+    if (!hold.moved && Math.hypot(e.clientX - hold.x, e.clientY - hold.y) < (e.pointerType === 'touch' ? 12 : 7)) return; hold.moved = true; canvas.style.cursor = 'grabbing'; const per = 2 * Math.tan(cam.fov * Math.PI / 360) * (cam.eye.z - LINE.z) / h, d = (e.clientX - hold.lx) * per, dt = Math.max(1, e.timeStamp - hold.t); hold.v = hold.v * .6 + d / dt * 400; hold.lx = e.clientX; hold.t = e.timeStamp; want = clamp(want - d); along += (want - along) * .6; if (still()) { along = want; settle(); }
   });
   const up = e => { if (!hold.on) return; hold.on = false; canvas.style.cursor = ''; if (mode !== 'line' || e.type !== 'pointerup') return; if (!hold.moved) { aim(e); const i = under(); if (i >= 0) onPick(i); } else if (e.timeStamp - hold.t < 90) want = clamp(want - hold.v); };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', () => { nod.tx = nod.ty = 0; if (over >= 0) { over = -1; onOver?.(-1); } });
@@ -120,6 +120,7 @@ window.makeRoom = ({ canvas, me, name, still, onPick, onOver, onMove, onDevelope
   addEventListener('resize', size); size(); jump(); if (!still()) { cam.eye.y += 1.6; } lights();
 
   return {
+    get ready() { return still() || tray.progress >= .97; },
     prints, groups, toName, toLine, toPrint, run,
     async start(first) { // letters are drawn with your fonts, so wait for them
       try { await Promise.race([Promise.all([document.fonts.load('850 40px "Sofia Condensed"', name.join('')), document.fonts.load('650 40px "Sofia Sans"')]), new Promise(r => setTimeout(r, 2500))]); } catch { /* the fallback font will do */ }

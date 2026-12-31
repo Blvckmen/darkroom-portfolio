@@ -11,6 +11,7 @@ A free portfolio website that works like a real darkroom. Your name develops on 
 - **You can help them along.** Rub the paper with a mouse or a finger, and the picture appears faster where you touch.
 - **True colours in the end.** When a print is ready, a white lamp comes on over the tray. "Full size" shows the original file.
 - **Colour photos work too.** They develop in the same way.
+- **Made for thumbs.** Rub a print to bring it up, then swipe for the next one. Drag the line to pull the photos past.
 - **Everyone can use it.** It works on phones and with a keyboard, and respects reduced motion. People without 3D get the same photos on a well-made ordinary page.
 - **No build step, no tracking**, and nothing loaded from other sites.
 
