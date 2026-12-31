@@ -1,5 +1,7 @@
 # Darkroom: a 3D portfolio for photographers
 
+**[Try it live](https://blvckmen.github.io/darkroom-portfolio/)**, on a phone or a computer.
+
 A free portfolio website that works like a real darkroom. Your name develops on a sheet of paper in a tray of moving liquid. Your photos hang to dry on a long line. Open one, and it comes up out of the paper in front of you.
 
 ![A print of a hen in a developing tray, lit by a white lamp in a dark red room](images/preview.jpg)
