@@ -32,3 +32,5 @@ dialog { margin: auto; padding: 0; border: 0; color: var(--ink); background: var
 @media (max-width: 1180px) { #card { left: 24px; width: 194px; } #count { min-width: 66px; } }
 @media (max-width: 760px), (max-aspect-ratio: 85/100) { #intro { max-width: 26ch; } #words p { max-width: none; } #card { left: 16px; right: 16px; width: auto; bottom: max(16px, env(safe-area-inset-bottom)); } #words h2 { font-size: 54px; margin-bottom: 8px; } #moves { margin-top: 14px; } #hint { position: static; margin-top: 14px; } #groups a { padding: 9px 12px 8px; font-size: 17px; } #top button { font-size: 16px; padding: 0 12px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* A long name gets shorter in the top bar, and never pushes the buttons off the screen */
+#top button { flex: none; white-space: nowrap; } #top #home { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
